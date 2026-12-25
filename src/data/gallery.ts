@@ -70,15 +70,17 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: 'gallery-8',
-    alt: 'NandaN Clinic Prosthetic & Orthotic Display Gallery Photo 8',
+    title: 'Personalised Prosthetic Component Selection',
     category: 'rehabilitation',
     image: '/images/gallery/gallery-8.jpeg',
+    description: 'Dedicated showcase displaying artificial limb components—including prosthetic feet, knees, sockets, and accessories—helping patients explore options and choose the right fit for their comfort, lifestyle, and functional needs with expert guidance.',
   },
   {
-    id: 'gallery-9',
-    alt: 'NandaN Clinic Prosthetic & Orthotic Display Gallery Photo 9',
+    id: 'gallery-10',
+    title: 'Advanced Interventional Pain Management',
     category: 'rehabilitation',
-    image: '/images/gallery/gallery-9.jpeg',
+    image: '/images/gallery/gallery-10.jpeg',
+    description: 'Comprehensive pain management combining physiotherapy, therapeutic exercises, and advanced interventional procedures when clinically indicated—relieving pain, restoring function, and improving mobility through individualised, evidence-based care.',
   },
   {
     id: 'clinic-bala-1',
