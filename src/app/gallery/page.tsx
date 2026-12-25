@@ -14,6 +14,12 @@ export default function GalleryPage() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [lightboxSubIndex, setLightboxSubIndex] = useState<number>(0);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleExpand = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
+    setExpandedIds(prev => ({ ...prev, [id]: !prev[id] }));
+  };
 
   const filteredItems = activeFilter === 'all'
     ? galleryItems
@@ -171,9 +177,24 @@ export default function GalleryPage() {
                           </h3>
                         )}
                         {item.description && (
-                          <p className="text-text-secondary text-sm leading-relaxed">
-                            {item.description}
-                          </p>
+                          <div>
+                            <p
+                              className={`text-text-secondary text-sm leading-relaxed ${
+                                !expandedIds[item.id] && item.description.length > 160 ? 'line-clamp-3' : ''
+                              }`}
+                            >
+                              {item.description}
+                            </p>
+                            {item.description.length > 160 && (
+                              <button
+                                type="button"
+                                onClick={(e) => toggleExpand(e, item.id)}
+                                className="mt-1.5 text-xs font-semibold text-teal-primary hover:text-teal-secondary transition-colors"
+                              >
+                                {expandedIds[item.id] ? 'Show less' : 'Read more'}
+                              </button>
+                            )}
+                          </div>
                         )}
                       </div>
                       <div className="mt-4 pt-4 border-t border-border/40 flex items-center justify-between text-xs text-text-secondary">
@@ -302,7 +323,9 @@ export default function GalleryPage() {
                 <h3 className="text-xl font-bold">{currentItem.title}</h3>
               )}
               {currentItem.description && (
-                <p className="text-sm text-gray-300 mt-1">{currentItem.description}</p>
+                <p className="text-sm text-gray-300 mt-1.5 whitespace-pre-line max-h-[24vh] overflow-y-auto text-left px-2">
+                  {currentItem.description}
+                </p>
               )}
               <p className="text-xs text-gray-400 mt-2">
                 Photo {(lightboxIndex ?? 0) + 1} of {filteredItems.length}

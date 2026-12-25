@@ -3,7 +3,7 @@ import { GalleryItem } from '@/types';
 export const galleryItems: GalleryItem[] = [
   {
     id: 'knee-artificial-limb',
-    title: 'Knee Artificial Limb',
+    title: 'Above Knee Artificial Limb',
     category: 'rehabilitation',
     image: '/images/gallery/knee-artificial-limb.jpeg',
     description: 'Custom-fabricated transfemoral (above-knee) artificial limb combining an anatomical socket, articulated mechanical knee joint, durable modular pylon, and dynamic-response foot with natural cosmetic finishing for stable, energy-efficient walking.',
@@ -63,9 +63,10 @@ export const galleryItems: GalleryItem[] = [
   },
   {
     id: 'gallery-7',
-    alt: 'NandaN Clinic Rehabilitation Gallery Photo 7',
+    title: 'Advanced Gait Training and Artificial Limb Rehabilitation Unit',
     category: 'rehabilitation',
     image: '/images/gallery/gallery-7.jpeg',
+    description: 'Supervised walking rehabilitation unit equipped with an overhead suspension system, parallel bars, artificial limb walking training, and a standing mirror for visual gait feedback—helping amputees and patients with gait abnormalities restore mobility, balance, and walking confidence.',
   },
   {
     id: 'gallery-8',
@@ -90,35 +91,5 @@ export const galleryItems: GalleryItem[] = [
     alt: 'NandaN Robotic Rehabilitation Centre Information',
     category: 'rehabilitation',
     image: '/images/gallery/clinic-inf-3.jpeg',
-  },
-  {
-    id: 'clinic-inf-4',
-    alt: 'NandaN Clinic & Dr. Bala Dental Clinic Information',
-    category: 'rehabilitation',
-    image: '/images/gallery/clinic-inf-4.jpeg',
-  },
-  {
-    id: 'clinic-inf-5',
-    alt: 'Dr. D. Balamurali Profile Information',
-    category: 'rehabilitation',
-    image: '/images/gallery/clinic-inf-5.jpeg',
-  },
-  {
-    id: 'clinic-inf-6',
-    alt: 'N&N Prosthetic & Orthotic Care Information',
-    category: 'rehabilitation',
-    image: '/images/gallery/clinic-inf-6.jpeg',
-  },
-  {
-    id: 'clinic-nandan-2',
-    alt: 'N&N Pain Management Clinic Information',
-    category: 'rehabilitation',
-    image: '/images/gallery/clinic-nandan-2.jpeg',
-  },
-  {
-    id: 'clinic-bala-2',
-    alt: 'Dr. Bala Dental Clinic & Orthotics Information',
-    category: 'dental',
-    image: '/images/gallery/clinic-bala-2.jpeg',
   },
 ];
