@@ -43,13 +43,29 @@ export default function GalleryPreview() {
                 className="group relative rounded-2xl overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 border border-border/60 cursor-pointer flex flex-col h-full"
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-50">
-                  <Image
-                    src={item.image}
-                    alt={item.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
+                  {item.images && item.images.length > 1 ? (
+                    <div className="grid grid-cols-2 gap-0.5 w-full h-full">
+                      {item.images.slice(0, 2).map((imgSrc, imgIdx) => (
+                        <div key={imgSrc} className="relative w-full h-full overflow-hidden">
+                          <Image
+                            src={imgSrc}
+                            alt={`${item.title || item.alt || 'NandaN Clinic Gallery Photo'} (${imgIdx + 1})`}
+                            fill
+                            className="object-cover group-hover:scale-105 transition-transform duration-500"
+                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 17vw"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <Image
+                      src={item.image}
+                      alt={item.title || item.alt || 'NandaN Clinic Gallery Photo'}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    />
+                  )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
                     <span className="text-white text-xs font-medium inline-flex items-center gap-1.5 bg-black/40 backdrop-blur-md px-3 py-1 rounded-full">
                       <Eye className="w-3.5 h-3.5" /> View Photo
@@ -68,18 +84,22 @@ export default function GalleryPreview() {
                   </div>
                 </div>
 
-                <div className="p-4 flex-1 flex flex-col justify-between bg-white">
-                  <div>
-                    <h4 className="font-bold text-text-primary text-base group-hover:text-teal-primary transition-colors line-clamp-1 mb-1">
-                      {item.title}
-                    </h4>
-                    {item.description && (
-                      <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
-                        {item.description}
-                      </p>
-                    )}
+                {(item.title || item.description) && (
+                  <div className="p-4 flex-1 flex flex-col justify-between bg-white">
+                    <div>
+                      {item.title && (
+                        <h4 className="font-bold text-text-primary text-base group-hover:text-teal-primary transition-colors line-clamp-1 mb-1">
+                          {item.title}
+                        </h4>
+                      )}
+                      {item.description && (
+                        <p className="text-xs text-text-secondary line-clamp-2 leading-relaxed">
+                          {item.description}
+                        </p>
+                      )}
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             </AnimateOnScroll>
           ))}

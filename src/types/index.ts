@@ -16,9 +16,11 @@ export interface Doctor {
 
 export interface GalleryItem {
   id: string;
-  title: string;
+  title?: string;
+  alt?: string;
   category: 'dental' | 'rehabilitation' | 'facility';
   image: string;
+  images?: string[];
   description?: string;
 }
 

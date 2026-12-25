@@ -13,6 +13,7 @@ type FilterCategory = 'all' | 'dental' | 'rehabilitation' | 'facility';
 export default function GalleryPage() {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [lightboxSubIndex, setLightboxSubIndex] = useState<number>(0);
 
   const filteredItems = activeFilter === 'all'
     ? galleryItems
@@ -20,26 +21,53 @@ export default function GalleryPage() {
 
   const openLightbox = (item: GalleryItem) => {
     const idx = filteredItems.findIndex(i => i.id === item.id);
-    if (idx !== -1) setLightboxIndex(idx);
+    if (idx !== -1) {
+      setLightboxIndex(idx);
+      setLightboxSubIndex(0);
+    }
   };
 
-  const closeLightbox = () => setLightboxIndex(null);
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+    setLightboxSubIndex(0);
+  };
 
   const prevImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex - 1 + filteredItems.length) % filteredItems.length);
+      const item = filteredItems[lightboxIndex];
+      const itemImages = item.images && item.images.length > 1 ? item.images : [item.image];
+      if (lightboxSubIndex > 0) {
+        setLightboxSubIndex(lightboxSubIndex - 1);
+      } else {
+        const prevIdx = (lightboxIndex - 1 + filteredItems.length) % filteredItems.length;
+        const prevItem = filteredItems[prevIdx];
+        const prevImages = prevItem.images && prevItem.images.length > 1 ? prevItem.images : [prevItem.image];
+        setLightboxIndex(prevIdx);
+        setLightboxSubIndex(prevImages.length - 1);
+      }
     }
   };
 
   const nextImage = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (lightboxIndex !== null) {
-      setLightboxIndex((lightboxIndex + 1) % filteredItems.length);
+      const item = filteredItems[lightboxIndex];
+      const itemImages = item.images && item.images.length > 1 ? item.images : [item.image];
+      if (lightboxSubIndex < itemImages.length - 1) {
+        setLightboxSubIndex(lightboxSubIndex + 1);
+      } else {
+        setLightboxIndex((lightboxIndex + 1) % filteredItems.length);
+        setLightboxSubIndex(0);
+      }
     }
   };
 
   const currentItem = lightboxIndex !== null ? filteredItems[lightboxIndex] : null;
+  const currentItemImages = currentItem
+    ? (currentItem.images && currentItem.images.length > 1 ? currentItem.images : [currentItem.image])
+    : [];
+  const currentImageSrc = currentItemImages[lightboxSubIndex] ?? currentItem?.image ?? '';
 
   return (
     <main className="min-h-screen bg-offwhite pt-28 pb-20">
@@ -65,11 +93,11 @@ export default function GalleryPage() {
           {/* Category Filter Pills */}
           <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
             {[
-              { id: 'all', label: `All Photos (${galleryItems.length})` },
-              { id: 'dental', label: `Dental Clinic (${galleryItems.filter(i => i.category === 'dental').length})` },
-              { id: 'rehabilitation', label: `Robotic Rehab & Limb Centre (${galleryItems.filter(i => i.category === 'rehabilitation').length})` },
-              { id: 'facility', label: `Facilities & Premises (${galleryItems.filter(i => i.category === 'facility').length})` },
-            ].map((tab) => (
+              { id: 'all', label: `All Photos (${galleryItems.length})`, count: galleryItems.length },
+              { id: 'dental', label: `Dental Clinic (${galleryItems.filter(i => i.category === 'dental').length})`, count: galleryItems.filter(i => i.category === 'dental').length },
+              { id: 'rehabilitation', label: `Robotic Rehab & Limb Centre (${galleryItems.filter(i => i.category === 'rehabilitation').length})`, count: galleryItems.filter(i => i.category === 'rehabilitation').length },
+              { id: 'facility', label: `Facilities & Premises (${galleryItems.filter(i => i.category === 'facility').length})`, count: galleryItems.filter(i => i.category === 'facility').length },
+            ].filter(tab => tab.id === 'all' || tab.count > 0).map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setActiveFilter(tab.id as FilterCategory)}
@@ -85,21 +113,37 @@ export default function GalleryPage() {
           </div>
 
           {/* Gallery Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
             {filteredItems.map((item, index) => (
               <AnimateOnScroll key={item.id} animation="fade-up" delay={(index % 3) * 80}>
                 <div
                   onClick={() => openLightbox(item)}
-                  className="group bg-white rounded-3xl overflow-hidden border border-border/70 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col h-full"
+                  className="group bg-white rounded-3xl overflow-hidden border border-border/70 shadow-sm hover:shadow-xl transition-all duration-300 cursor-pointer flex flex-col"
                 >
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
-                    <Image
-                      src={item.image}
-                      alt={item.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
+                    {item.images && item.images.length > 1 ? (
+                      <div className="grid grid-cols-2 gap-0.5 w-full h-full">
+                        {item.images.slice(0, 2).map((imgSrc, imgIdx) => (
+                          <div key={imgSrc} className="relative w-full h-full overflow-hidden">
+                            <Image
+                              src={imgSrc}
+                              alt={`${item.title || item.alt || 'NandaN Clinic Gallery Photo'} (${imgIdx + 1})`}
+                              fill
+                              className="object-cover group-hover:scale-105 transition-transform duration-500"
+                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 17vw"
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <Image
+                        src={item.image}
+                        alt={item.title || item.alt || 'NandaN Clinic Gallery Photo'}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                    )}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                       <span className="text-white text-sm font-semibold inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full border border-white/30">
                         <Eye className="w-4 h-4" /> Expand Photo
@@ -118,22 +162,31 @@ export default function GalleryPage() {
                     </div>
                   </div>
 
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-bold text-text-primary text-lg mb-2 group-hover:text-teal-primary transition-colors">
-                        {item.title}
-                      </h3>
-                      {item.description && (
-                        <p className="text-text-secondary text-sm leading-relaxed">
-                          {item.description}
-                        </p>
-                      )}
+                  {item.title || item.description ? (
+                    <div className="p-6 flex flex-col justify-between">
+                      <div>
+                        {item.title && (
+                          <h3 className="font-bold text-text-primary text-lg mb-2 group-hover:text-teal-primary transition-colors">
+                            {item.title}
+                          </h3>
+                        )}
+                        {item.description && (
+                          <p className="text-text-secondary text-sm leading-relaxed">
+                            {item.description}
+                          </p>
+                        )}
+                      </div>
+                      <div className="mt-4 pt-4 border-t border-border/40 flex items-center justify-between text-xs text-text-secondary">
+                        <span className="font-medium text-teal-secondary">Click to view full size</span>
+                        <span className="text-text-secondary/60">Photo #{index + 1}</span>
+                      </div>
                     </div>
-                    <div className="mt-4 pt-4 border-t border-border/40 flex items-center justify-between text-xs text-text-secondary">
+                  ) : (
+                    <div className="px-5 py-3 flex items-center justify-between text-xs text-text-secondary">
                       <span className="font-medium text-teal-secondary">Click to view full size</span>
                       <span className="text-text-secondary/60">Photo #{index + 1}</span>
                     </div>
-                  </div>
+                  )}
                 </div>
               </AnimateOnScroll>
             ))}
@@ -219,21 +272,41 @@ export default function GalleryPage() {
           >
             <div className="relative w-full h-[65vh] max-h-[700px]">
               <Image
-                src={currentItem.image}
-                alt={currentItem.title}
+                src={currentImageSrc}
+                alt={currentItem.title || currentItem.alt || 'NandaN Clinic Gallery Photo'}
                 fill
                 className="object-contain"
                 priority
               />
             </div>
+
+            {currentItemImages.length > 1 && (
+              <div className="flex items-center gap-2 mt-3">
+                {currentItemImages.map((imgSrc, subIdx) => (
+                  <button
+                    key={imgSrc}
+                    onClick={() => setLightboxSubIndex(subIdx)}
+                    className={`relative w-14 h-10 rounded-lg overflow-hidden border-2 transition-all ${
+                      lightboxSubIndex === subIdx ? 'border-teal-primary scale-105' : 'border-white/30 opacity-70 hover:opacity-100'
+                    }`}
+                    aria-label={`View photo ${subIdx + 1}`}
+                  >
+                    <Image src={imgSrc} alt="" fill className="object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
             
             <div className="mt-4 text-center text-white max-w-2xl px-4">
-              <h3 className="text-xl font-bold">{currentItem.title}</h3>
+              {currentItem.title && (
+                <h3 className="text-xl font-bold">{currentItem.title}</h3>
+              )}
               {currentItem.description && (
                 <p className="text-sm text-gray-300 mt-1">{currentItem.description}</p>
               )}
               <p className="text-xs text-gray-400 mt-2">
                 Photo {(lightboxIndex ?? 0) + 1} of {filteredItems.length}
+                {currentItemImages.length > 1 ? ` (Image ${lightboxSubIndex + 1} of ${currentItemImages.length})` : ''}
               </p>
             </div>
           </div>
