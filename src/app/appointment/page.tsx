@@ -6,8 +6,15 @@ import AppointmentForm from '@/components/appointment/AppointmentForm';
 import AnimateOnScroll from '@/components/shared/AnimateOnScroll';
 
 export const metadata: Metadata = {
-  title: 'Book an Appointment',
-  description: 'Book an appointment at NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic, Thanjavur. Schedule your visit for rehabilitation, pain management, or dental care.',
+  title: 'Book an Appointment | Pain Clinic, PMR, Prosthetics & Dentist',
+  description:
+    'Book an appointment with our PMR specialist, pain clinic, ortho & neuro rehabilitation team, artificial limb centre (prosthesis & orthosis), or dental surgeon in Thanjavur.',
+  keywords: [
+    'book appointment pain clinic Thanjavur',
+    'PMR specialist appointment Thanjavur',
+    'dentist appointment Thanjavur',
+    'prosthetic and orthotic consultation Thanjavur',
+  ],
   alternates: { canonical: '/appointment' },
 };
 

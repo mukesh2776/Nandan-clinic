@@ -5,8 +5,9 @@ import AnimateOnScroll from '@/components/shared/AnimateOnScroll';
 import BeforeAfterCard from '@/components/results/BeforeAfterCard';
 
 export const metadata: Metadata = {
-  title: 'Treatment Results',
-  description: 'View treatment outcomes from NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic, Thanjavur. Rehabilitation, pain management, and dental care results.',
+  title: 'Treatment Results | Neuro, Ortho, Prosthetic & Dental Outcomes',
+  description:
+    'View real patient outcomes from NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic, Thanjavur — stroke & spinal cord neuro rehab, prosthetic & orthotic limb fitting, pain relief, and dental surgery results.',
   alternates: { canonical: '/results' },
 };
 

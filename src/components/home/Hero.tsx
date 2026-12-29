@@ -25,7 +25,7 @@ export default function Hero() {
           
           <AnimateOnScroll animation="fade-right" delay={200}>
             <p className="text-lg text-text-secondary mb-8 max-w-2xl leading-relaxed">
-              Comprehensive rehabilitation, pain management,Physical Medicine and dental care under one roof in Thanjavur. Led by experienced specialists committed to restoring mobility and healthy smiles.
+              Comprehensive pain clinic, Physical Medicine &amp; Rehabilitation (PMR specialist), orthopaedic &amp; neurological rehabilitation, in-house artificial limb centre (prosthesis &amp; orthosis), and dentist &amp; dental surgeon care under one roof in Thanjavur.
             </p>
           </AnimateOnScroll>
           

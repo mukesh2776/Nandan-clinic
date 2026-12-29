@@ -9,8 +9,20 @@ import Button from '@/components/shared/Button';
 import { Activity, Brain, Bone, ArrowRight, HeartPulse, Accessibility, Stethoscope } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'Our Doctors',
-  description: 'Meet Dr. D. Balamurali (Physiatrist, MBBS, D.PMR, FIPM) and Dr. G. Yasothai (Dental Surgeon, BDS, MBA) at NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic, Thanjavur.',
+  title: 'Our Doctors | PMR Specialist, Pain Physician & Dental Surgeon',
+  description:
+    'Meet Dr. D. Balamurali (PMR Specialist, Physiatrist & Pain Physician — MBBS, D.PMR, FIPM) for ortho & neuro rehab, and Dr. G. Yasothai (Dentist & Dental Surgeon — BDS, MBA) in Thanjavur.',
+  keywords: [
+    'PMR specialist Thanjavur',
+    'physiatrist Thanjavur',
+    'pain clinic doctor Thanjavur',
+    'ortho rehabilitation doctor Thanjavur',
+    'neuro rehabilitation doctor Thanjavur',
+    'dental surgeon Thanjavur',
+    'dentist Thanjavur',
+    'Dr Balamurali Thanjavur',
+    'Dr Yasothai dentist Thanjavur',
+  ],
   alternates: { canonical: '/doctors' },
 };
 

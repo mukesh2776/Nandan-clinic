@@ -6,23 +6,23 @@ import AnimateOnScroll from '@/components/shared/AnimateOnScroll';
 
 export default function SpecialtySection() {
   const rehabServices = [
-    "Artificial Limb Centre",
-    "Prosthetics & Orthotics (Main Speciality)",
+    "Pain Clinic & Pain Management (Back, Joint & Nerve Pain)",
+    "PMR Specialist (Physiatrist) — Ortho & Neuro Rehabilitation",
+    "Artificial Limb Centre — Prosthetic & Orthotic Centre",
+    "Custom Prosthesis (Artificial Limbs) & Orthosis (Calipers & Splints)",
     "Robotic Gait Training (Lokomat)",
-    "Stroke Rehabilitation",
-    "Spinal Cord Injury Rehab",
-    "Cerebral Palsy Care",
-    "Pain Management",
-    "Physiotherapy"
+    "Stroke, Spinal Cord & Brain Injury Neuro Rehab",
+    "Orthopaedic, Sports & Post-Surgical Physiotherapy",
+    "Cerebral Palsy & Paediatric Gait Care"
   ];
 
   const dentalServices = [
+    "Dentist & Dental Surgeon Consultation",
     "Dental Implants",
-    "Orthodontics (Braces/Aligners)",
-    "Root Canal Treatment",
-    "Cosmetic Dentistry",
-    "Pediatric Dentistry",
-    "Oral & Maxillofacial Surgery"
+    "Orthodontics (Braces & Clear Aligners)",
+    "Root Canal Treatment (RCT) & Crowns",
+    "Wisdom Tooth Removal & Oral Surgery",
+    "Cosmetic & Pediatric Dentistry"
   ];
 
   return (

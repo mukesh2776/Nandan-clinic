@@ -19,11 +19,35 @@ export const clinicInfo: ClinicInfo = {
   googleMapsUrl: 'https://maps.app.goo.gl/cBXrAcy7vLk93ms97?g_st=aw',
   googleMapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.123456!2d79.1234567!3d10.7654321!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTDCsDQ1JzU1LjYiTiA3OcKwMDcnMjQuNCJF!5e0!3m2!1sen!2sin!4v1234567890',
   facebook: 'https://www.facebook.com/share/19CBxXCYto/',
-  website: 'https://www.nandanrehab.in',
+  website: 'https://www.nandanrehab.life',
 };
 
 export const siteConfig = {
   title: 'NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic | Thanjavur',
-  description: 'Specialist care for pain management, physical rehabilitation, and dental health in Thanjavur. Led by Dr. D. Balamurali (Physiatrist) and Dr. G. Yasothai (Dental Surgeon). Robotic gait training, artificial limb centre, physiotherapy, dental implants, and more.',
-  keywords: ['rehabilitation clinic Thanjavur', 'pain management Thanjavur', 'dental clinic Thanjavur', 'physiatrist Thanjavur', 'robotic rehabilitation', 'artificial limb centre', 'physiotherapy Thanjavur'],
+  description:
+    'Trusted pain clinic, PMR specialist, ortho & neuro rehabilitation, artificial limb centre (prosthetic and orthotic centre for prosthesis & orthosis), and dental surgeon in Thanjavur. Led by Dr. D. Balamurali (Physiatrist) and Dr. G. Yasothai (Dental Surgeon).',
+  keywords: [
+    'pain clinic Thanjavur',
+    'pain clinic near me',
+    'PMR specialist Thanjavur',
+    'PMR doctor near me',
+    'physiatrist Thanjavur',
+    'ortho doctor Thanjavur',
+    'orthopaedic rehabilitation Thanjavur',
+    'neuro doctor Thanjavur',
+    'neuro rehabilitation Thanjavur',
+    'artificial limb centre Thanjavur',
+    'artificial limb centre near me',
+    'prosthetic and orthotic centre Thanjavur',
+    'prosthesis Thanjavur',
+    'orthosis Thanjavur',
+    'dentist Thanjavur',
+    'dentist near me',
+    'dental surgeon Thanjavur',
+    'robotic rehabilitation Thanjavur',
+    'physiotherapy Thanjavur',
+    'dental implants Thanjavur',
+    'pain management clinic Thanjavur',
+    'stroke rehabilitation Thanjavur',
+  ],
 };

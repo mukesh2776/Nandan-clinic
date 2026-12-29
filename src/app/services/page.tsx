@@ -2,8 +2,20 @@ import { Metadata } from 'next';
 import ServicesClient from './ServicesClient';
 
 export const metadata: Metadata = {
-  title: 'Our Services',
-  description: 'Explore our comprehensive services: robotic gait training, artificial limb centre, pain management, physiotherapy, dental implants, orthodontics, and more at NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic, Thanjavur.',
+  title: 'Services | Pain Clinic, Prosthetic & Orthotic Centre, Rehab & Dentist',
+  description:
+    'Explore our pain clinic, PMR specialist care, ortho & neuro rehabilitation, robotic gait training, artificial limb centre (prosthesis & orthosis), physiotherapy, dental implants, orthodontics, and dental surgeon services in Thanjavur.',
+  keywords: [
+    'pain clinic Thanjavur',
+    'artificial limb centre Thanjavur',
+    'prosthetic and orthotic centre Thanjavur',
+    'prosthesis Thanjavur',
+    'orthosis Thanjavur',
+    'PMR specialist Thanjavur',
+    'ortho and neuro rehabilitation Thanjavur',
+    'dentist and dental surgeon Thanjavur',
+    'robotic gait training Thanjavur',
+  ],
   alternates: { canonical: '/services' },
 };
 

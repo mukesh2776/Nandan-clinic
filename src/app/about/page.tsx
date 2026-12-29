@@ -25,8 +25,17 @@ import {
 } from 'lucide-react';
 
 export const metadata: Metadata = {
-  title: 'About Us',
-  description: 'Learn about NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic in Thanjavur. Comprehensive rehabilitation, pain management, and dental care led by experienced specialists.',
+  title: 'About Us | Pain Clinic, Prosthetic & Orthotic Centre & Dental Care',
+  description:
+    'Learn about NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic in Thanjavur — a specialised pain clinic, PMR centre, ortho & neuro rehabilitation, artificial limb centre (prosthesis & orthosis), and dental surgeon clinic.',
+  keywords: [
+    'NandaN Robotic Rehabilitation Centre',
+    'Dr Bala Dental Clinic Thanjavur',
+    'pain clinic Thanjavur',
+    'prosthetic and orthotic centre Thanjavur',
+    'PMR specialist Thanjavur',
+    'dental surgeon Thanjavur',
+  ],
   alternates: { canonical: '/about' },
 };
 

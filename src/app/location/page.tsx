@@ -8,8 +8,16 @@ import AnimateOnScroll from '@/components/shared/AnimateOnScroll';
 import Button from '@/components/shared/Button';
 
 export const metadata: Metadata = {
-  title: 'Location & Contact',
-  description: 'Visit NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic at 27, Vallalar Nagar 3rd Street Corner, Manojipatti Road, Thanjavur - 613004. Call 7395811646 for appointments.',
+  title: 'Location & Directions | Rehab, Artificial Limb & Dental Clinic Near Me',
+  description:
+    'Visit NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic at 27, Vallalar Nagar 3rd Street Corner, Manojipatti Road, Thanjavur - 613004. Pain clinic, PMR specialist, artificial limb centre, and dentist near you.',
+  keywords: [
+    'pain clinic near me Thanjavur',
+    'artificial limb centre near me Thanjavur',
+    'dentist near me Thanjavur',
+    'PMR specialist Manojipatti Road Thanjavur',
+    'prosthetic and orthotic centre Vallalar Nagar Thanjavur',
+  ],
   alternates: { canonical: '/location' },
 };
 

@@ -47,12 +47,12 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold text-lg mb-6">Key Services</h4>
             <ul className="space-y-3 opacity-90">
-              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Robotic Gait Training</Link></li>
-              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">In-House Artificial Limb Centre</Link></li>
-              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Pain Management</Link></li>
-              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Physiotherapy</Link></li>
-              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Dental Implants</Link></li>
-              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Orthodontics (Braces)</Link></li>
+              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Pain Clinic &amp; Pain Management</Link></li>
+              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">PMR Specialist (Ortho &amp; Neuro Rehab)</Link></li>
+              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Artificial Limb, Prosthesis &amp; Orthosis</Link></li>
+              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Robotic Gait Training &amp; Physiotherapy</Link></li>
+              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Dentist &amp; Dental Surgeon</Link></li>
+              <li><Link href="/services" className="hover:opacity-100 hover:underline transition-all">Dental Implants &amp; Orthodontics</Link></li>
             </ul>
           </div>
 

@@ -9,8 +9,15 @@ import Button from '@/components/shared/Button';
 import { clinicInfo } from '@/data/clinic';
 
 export const metadata: Metadata = {
-  title: 'Contact Us & Clinic Location',
-  description: 'Get in touch with NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic in Thanjavur. Call 7395811646 or 9787818833, or message us on WhatsApp for appointments.',
+  title: 'Contact Us | Pain Clinic, PMR, Artificial Limb & Dental Surgeon Thanjavur',
+  description:
+    'Contact NandaN Robotic Rehabilitation Centre & Dr. Bala Dental Clinic in Thanjavur. Call 7395811646 (Rehab / Pain Clinic / Artificial Limb) or 9787818833 (Dental Surgeon), or WhatsApp for appointments.',
+  keywords: [
+    'contact pain clinic Thanjavur',
+    'PMR specialist phone number Thanjavur',
+    'artificial limb centre contact Thanjavur',
+    'dental surgeon Thanjavur contact',
+  ],
   alternates: { canonical: '/contact' },
 };
 

@@ -7,6 +7,7 @@ import WhyChooseUs from '@/components/home/WhyChooseUs';
 import GalleryPreview from '@/components/home/GalleryPreview';
 import AppointmentCTA from '@/components/home/AppointmentCTA';
 import LocationPreview from '@/components/home/LocationPreview';
+import LocalSeoFaq from '@/components/home/LocalSeoFaq';
 
 export default function HomePage() {
   return (
@@ -18,6 +19,7 @@ export default function HomePage() {
       <ClinicStory />
       <WhyChooseUs />
       <GalleryPreview />
+      <LocalSeoFaq />
       <AppointmentCTA />
       <LocationPreview />
     </>
